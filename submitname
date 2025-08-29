@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enter Name</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #111; color: #fff; padding: 50px; }
+    input, button { padding: 10px; font-size: 16px; margin: 5px; border-radius: 8px; border: none; }
+    button { background: #ff4757; color: white; cursor: pointer; }
+    button:hover { background: #ff6b81; }
+  </style>
+</head>
+<body>
+  <h1>🎮 what's your player vibe today?😎</h1>
+
+<hr>
+
+  <p>type your nickname to leave your mark!👇</p>
+  <input type="text" id="playerInput" placeholder="Your name..." />
+  <button onclick="saveName()">Submit</button>
+
+  <script>
+    function saveName() {
+      const name = document.getElementById("playerInput").value.trim();
+      if (!name) {
+        alert("😅 Please type your name first!");
+        return;
+      }
+      // Save name in browser memory
+      localStorage.setItem("playerName", name);
+
+      // Go to next page
+      window.location.href = "page2.html";
+    }
+  </script>
+</body>
+</html>
